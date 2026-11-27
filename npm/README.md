@@ -7,6 +7,15 @@ The npm package starts the PDF Metadata Editor MCP server over stdio. It
 selects a platform bundle when one is available, and otherwise falls back to a
 system Java installation.
 
+## Desktop app
+
+This package runs the MCP server that ships with the desktop application. The
+regular desktop app — GUI, batch operations, license management — can be
+downloaded from [pdf.metadata.care](https://pdf.metadata.care/).
+
+Client setup instructions for every supported client are also online at
+[pdf.metadata.care/help/mcp/](https://pdf.metadata.care/help/mcp/).
+
 ## Requirements
 
 - Node.js 18 or newer.
@@ -19,21 +28,18 @@ system Java installation.
 ### npx
 
 ```sh
-npx -y pdf-metadata-editor-mcp@next
+npx -y pdf-metadata-editor-mcp
 ```
 
 ### Global install
 
 ```sh
-npm install -g pdf-metadata-editor-mcp@next
+npm install -g pdf-metadata-editor-mcp
 pdf-metadata-editor-mcp
 ```
 
 By default, the server is limited to the current working directory. Use
 `--mcp-root` only when you want to restrict access to a specific folder.
-
-The examples use the `@next` prerelease tag. After the stable `4.5.0` release,
-remove `@next`.
 
 <!-- BEGIN MCP CLIENTS -->
 ## Generic MCP client configuration
@@ -57,7 +63,7 @@ fails instead of returning partial results.
   "mcpServers": {
     "pdf-metadata-editor": {
       "command": "npx",
-      "args": ["-y", "pdf-metadata-editor-mcp@next"]
+      "args": ["-y", "pdf-metadata-editor-mcp"]
     }
   }
 }
@@ -68,13 +74,13 @@ fails instead of returning partial results.
 Add it to the current project:
 
 ```sh
-opencode mcp add pdf-metadata-editor -- npx -y pdf-metadata-editor-mcp@next
+opencode mcp add pdf-metadata-editor -- npx -y pdf-metadata-editor-mcp
 ```
 
 Add it globally:
 
 ```sh
-opencode mcp add pdf-metadata-editor --global -- npx -y pdf-metadata-editor-mcp@next
+opencode mcp add pdf-metadata-editor --global -- npx -y pdf-metadata-editor-mcp
 ```
 
 Or configure *opencode.json* (or *opencode.jsonc*) manually. The project file is
@@ -88,7 +94,7 @@ Or configure *opencode.json* (or *opencode.jsonc*) manually. The project file is
     "servers": {
       "pdf-metadata-editor": {
         "type": "local",
-        "command": ["npx", "-y", "pdf-metadata-editor-mcp@next"]
+        "command": ["npx", "-y", "pdf-metadata-editor-mcp"]
       }
     }
   }
@@ -100,7 +106,7 @@ Or configure *opencode.json* (or *opencode.jsonc*) manually. The project file is
 Add the server with the Claude Code CLI:
 
 ```sh
-claude mcp add --transport stdio pdf-metadata-editor -- npx -y pdf-metadata-editor-mcp@next
+claude mcp add --transport stdio pdf-metadata-editor -- npx -y pdf-metadata-editor-mcp
 ```
 
 For a project-scoped server, add --scope project. Or add it to *.mcp.json*, which
@@ -116,7 +122,7 @@ Use *.vscode/mcp.json* in the workspace. VS Code and Copilot use *servers*, not 
     "pdf-metadata-editor": {
       "type": "stdio",
       "command": "npx",
-      "args": ["-y", "pdf-metadata-editor-mcp@next"]
+      "args": ["-y", "pdf-metadata-editor-mcp"]
     }
   }
 }
@@ -129,7 +135,7 @@ Add this to *~/.codex/config.toml*, or *.codex/config.toml* for a project-scoped
 ```toml
 [mcp_servers.pdf-metadata-editor]
 command = "npx"
-args = ["-y", "pdf-metadata-editor-mcp@next"]
+args = ["-y", "pdf-metadata-editor-mcp"]
 ```
 <!-- END MCP CLIENTS -->
 
@@ -137,7 +143,7 @@ args = ["-y", "pdf-metadata-editor-mcp@next"]
 
 If your client uses the `mcpServers` shape, start from the generic block above.
 
-- `npx` install: `command` is `npx`, `args` is `["-y", "pdf-metadata-editor-mcp@next"]`.
+- `npx` install: `command` is `npx`, `args` is `["-y", "pdf-metadata-editor-mcp"]`.
 - Global install: `command` is `pdf-metadata-editor-mcp`, `args` is `[]`.
 
 Follow your client’s documentation if it uses a different key or file format.
@@ -149,7 +155,7 @@ default root is the process working directory. Use `--mcp-root` when you want a
 fixed, narrower scope:
 
 ```sh
-npx -y pdf-metadata-editor-mcp@next --mcp-root /absolute/path/to/pdfs
+npx -y pdf-metadata-editor-mcp --mcp-root /absolute/path/to/pdfs
 ```
 
 In a client that uses `mcpServers`:
@@ -161,7 +167,7 @@ In a client that uses `mcpServers`:
       "command": "npx",
       "args": [
         "-y",
-        "pdf-metadata-editor-mcp@next",
+        "pdf-metadata-editor-mcp",
         "--mcp-root",
         "/absolute/path/to/pdfs"
       ]
@@ -182,7 +188,7 @@ In OpenCode:
         "command": [
           "npx",
           "-y",
-          "pdf-metadata-editor-mcp@next",
+          "pdf-metadata-editor-mcp",
           "--mcp-root",
           "/absolute/path/to/pdfs"
         ]
@@ -394,7 +400,7 @@ application JAR.
 ### Inspect the selected runtime
 
 ```sh
-npx -y pdf-metadata-editor-mcp@next --doctor
+npx -y pdf-metadata-editor-mcp --doctor
 ```
 
 ### Java fallback

@@ -113,7 +113,7 @@ import results include both the import-file `source` and the target PDF `input`.
 The MCP server is also available as an npm package:
 
 ```sh
-npx -y pdf-metadata-editor-mcp@next
+npx -y pdf-metadata-editor-mcp
 ```
 
 See [npm/README.md](npm/README.md) for client configuration, platform details,

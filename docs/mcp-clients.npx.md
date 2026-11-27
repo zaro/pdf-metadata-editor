@@ -19,7 +19,7 @@ fails instead of returning partial results.
   "mcpServers": {
     "pdf-metadata-editor": {
       "command": "npx",
-      "args": ["-y", "pdf-metadata-editor-mcp@next"]
+      "args": ["-y", "pdf-metadata-editor-mcp"]
     }
   }
 }
@@ -30,13 +30,13 @@ fails instead of returning partial results.
 Add it to the current project:
 
 ```sh
-opencode mcp add pdf-metadata-editor -- npx -y pdf-metadata-editor-mcp@next
+opencode mcp add pdf-metadata-editor -- npx -y pdf-metadata-editor-mcp
 ```
 
 Add it globally:
 
 ```sh
-opencode mcp add pdf-metadata-editor --global -- npx -y pdf-metadata-editor-mcp@next
+opencode mcp add pdf-metadata-editor --global -- npx -y pdf-metadata-editor-mcp
 ```
 
 Or configure *opencode.json* (or *opencode.jsonc*) manually. The project file is
@@ -50,7 +50,7 @@ Or configure *opencode.json* (or *opencode.jsonc*) manually. The project file is
     "servers": {
       "pdf-metadata-editor": {
         "type": "local",
-        "command": ["npx", "-y", "pdf-metadata-editor-mcp@next"]
+        "command": ["npx", "-y", "pdf-metadata-editor-mcp"]
       }
     }
   }
@@ -62,7 +62,7 @@ Or configure *opencode.json* (or *opencode.jsonc*) manually. The project file is
 Add the server with the Claude Code CLI:
 
 ```sh
-claude mcp add --transport stdio pdf-metadata-editor -- npx -y pdf-metadata-editor-mcp@next
+claude mcp add --transport stdio pdf-metadata-editor -- npx -y pdf-metadata-editor-mcp
 ```
 
 For a project-scoped server, add --scope project. Or add it to *.mcp.json*, which
@@ -78,7 +78,7 @@ Use *.vscode/mcp.json* in the workspace. VS Code and Copilot use *servers*, not 
     "pdf-metadata-editor": {
       "type": "stdio",
       "command": "npx",
-      "args": ["-y", "pdf-metadata-editor-mcp@next"]
+      "args": ["-y", "pdf-metadata-editor-mcp"]
     }
   }
 }
@@ -91,5 +91,5 @@ Add this to *~/.codex/config.toml*, or *.codex/config.toml* for a project-scoped
 ```toml
 [mcp_servers.pdf-metadata-editor]
 command = "npx"
-args = ["-y", "pdf-metadata-editor-mcp@next"]
+args = ["-y", "pdf-metadata-editor-mcp"]
 ```

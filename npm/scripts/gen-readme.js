@@ -14,7 +14,7 @@ const README = path.join(NPM_ROOT, 'README.md');
 const BEGIN = '<!-- BEGIN MCP CLIENTS -->';
 const END = '<!-- END MCP CLIENTS -->';
 
-const NPX = ['npx', '-y', 'pdf-metadata-editor-mcp@next'];
+const NPX = ['npx', '-y', 'pdf-metadata-editor-mcp'];
 
 function jsonArray(values) {
   return `[${values.map((value) => JSON.stringify(value)).join(', ')}]`;
