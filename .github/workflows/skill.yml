@@ -1,0 +1,46 @@
+name: Skill
+
+on:
+  push:
+    paths:
+      - "skills/**"
+      - "scripts/skill/**"
+      - ".claude-plugin/**"
+      - "opencode.jsonc"
+      - "npm/server.json"
+      - "npm/package.json"
+      - "pom.xml"
+  pull_request:
+    paths:
+      - "skills/**"
+      - "scripts/skill/**"
+      - ".claude-plugin/**"
+      - "opencode.jsonc"
+      - "npm/server.json"
+      - "npm/package.json"
+      - "pom.xml"
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Validate skill
+        run: node scripts/skill/validate.js
+
+      - name: Build submission bundles
+        run: node scripts/skill/pack.js --out "$RUNNER_TEMP/skill-dist"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: pdf-metadata-skill
+          path: ${{ runner.temp }}/skill-dist
+          if-no-files-found: error

@@ -119,6 +119,26 @@ npx -y pdf-metadata-editor-mcp
 See [npm/README.md](npm/README.md) for client configuration, platform details,
 and troubleshooting.
 
+### Agent skill and Claude Code plugin
+
+[![skills.sh](https://skills.sh/b/zaro/pdf-metadata-editor)](https://skills.sh/zaro/pdf-metadata-editor)
+[![PDF Metadata Editor MCP server](https://glama.ai/mcp/servers/zaro/pdf-metadata-editor/badges/score.svg)](https://glama.ai/mcp/servers/zaro/pdf-metadata-editor)
+
+The repository ships a portable [Agent Skill](skills/pdf-metadata/SKILL.md) that
+teaches agents when and how to use the server, plus a Claude Code plugin that
+bundles the skill with the MCP configuration.
+
+```sh
+claude plugin marketplace add zaro/pdf-metadata-editor
+claude plugin install pdf-metadata@pdf-metadata-editor
+```
+
+Other agents can install the skill directly:
+
+```sh
+npx skills add zaro/pdf-metadata-editor
+```
+
 ## Building from source
 
 ### Build JAR 

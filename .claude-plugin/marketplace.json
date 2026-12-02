@@ -1,0 +1,25 @@
+{
+  "name": "pdf-metadata-editor",
+  "owner": {
+    "name": "PDF Metadata Editor contributors",
+    "url": "https://github.com/zaro"
+  },
+  "metadata": {
+    "description": "Agent skills and MCP server configuration for the PDF Metadata Editor."
+  },
+  "plugins": [
+    {
+      "name": "pdf-metadata",
+      "source": "./skills/pdf-metadata",
+      "description": "Read, edit, clear, rename, and export or import PDF metadata in bulk through a local MCP server.",
+      "category": "documents",
+      "tags": [
+        "pdf",
+        "metadata",
+        "xmp",
+        "batch",
+        "privacy"
+      ]
+    }
+  ]
+}

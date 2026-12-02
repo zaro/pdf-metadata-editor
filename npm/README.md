@@ -13,6 +13,9 @@ This package runs the MCP server that ships with the desktop application. The
 regular desktop app — GUI, batch operations, license management — can be
 downloaded from [pdf.metadata.care](https://pdf.metadata.care/).
 
+The repository also ships an agent skill and a Claude Code plugin that bundle
+this server; see the root `README.md` for those install paths.
+
 Client setup instructions for every supported client are also online at
 [pdf.metadata.care/help/mcp/](https://pdf.metadata.care/help/mcp/).
 

@@ -1,0 +1,11 @@
+{
+  "mcpServers": {
+    "pdf-metadata-editor": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "pdf-metadata-editor-mcp"
+      ]
+    }
+  }
+}

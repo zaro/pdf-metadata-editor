@@ -1,11 +1,23 @@
 {
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "io.github.zaro/pdf-metadata-editor",
+  "title": "PDF Metadata Editor",
   "description": "Read and edit PDF metadata through the Model Context Protocol.",
+  "websiteUrl": "https://pdf.metadata.care/",
   "repository": {
     "url": "https://github.com/zaro/pdf-metadata-editor",
     "source": "github"
   },
+  "icons": [
+    {
+      "src": "https://pdf.metadata.care/favicon-128x128.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "128x128"
+      ],
+      "theme": "light"
+    }
+  ],
   "version": "4.5.0",
   "packages": [
     {
