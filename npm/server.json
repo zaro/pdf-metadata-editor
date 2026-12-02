@@ -6,12 +6,12 @@
     "url": "https://github.com/zaro/pdf-metadata-editor",
     "source": "github"
   },
-  "version": "4.5.0-rc.1",
+  "version": "4.5.0",
   "packages": [
     {
       "registryType": "npm",
       "identifier": "pdf-metadata-editor-mcp",
-      "version": "4.5.0-rc.1",
+      "version": "4.5.0",
       "transport": {
         "type": "stdio"
       }

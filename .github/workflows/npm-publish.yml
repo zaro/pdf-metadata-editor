@@ -132,7 +132,6 @@ jobs:
           done
 
       - name: Publish to MCP registry
-        continue-on-error: true
         env:
           MCP_GITHUB_TOKEN: ${{ secrets.MCP_GITHUB_TOKEN }}
           NPM_VERSION: ${{ needs.package.outputs.npm_version }}
@@ -142,10 +141,49 @@ jobs:
             exit 0
           fi
           node -e "const fs=require('fs'); const p='npm/server.json'; const s=JSON.parse(fs.readFileSync(p,'utf8')); s.version=process.env.NPM_VERSION; s.packages[0].version=process.env.NPM_VERSION; fs.writeFileSync(p, JSON.stringify(s,null,2)+'\n');"
+
+          # The registry validates that the exact npm version exists, and the
+          # registry replica can lag the publish by minutes.
+          echo "Waiting for pdf-metadata-editor-mcp@$NPM_VERSION on npm"
+          visible=false
+          for attempt in $(seq 1 20); do
+            code=$(curl -s -o /dev/null -w '%{http_code}' \
+              "https://registry.npmjs.org/pdf-metadata-editor-mcp/$NPM_VERSION")
+            if [ "$code" = "200" ]; then
+              echo "npm version $NPM_VERSION is visible"
+              visible=true
+              break
+            fi
+            echo "attempt $attempt: npm returned $code"
+            if [ "$attempt" -lt 20 ]; then
+              sleep 15
+            fi
+          done
+          if [ "$visible" != "true" ]; then
+            echo "::warning::pdf-metadata-editor-mcp@$NPM_VERSION was not visible on npm after 5 minutes; MCP registry not updated."
+            exit 0
+          fi
+
           curl -L "https://github.com/modelcontextprotocol/registry/releases/latest/download/mcp-publisher_$(uname -s | tr '[:upper:]' '[:lower:]')_$(uname -m | sed 's/x86_64/amd64/;s/aarch64/arm64/').tar.gz" | tar xz mcp-publisher
           cd npm
-          ../mcp-publisher login github --token "$MCP_GITHUB_TOKEN"
-          ../mcp-publisher publish
+          if ! ../mcp-publisher login github --token "$MCP_GITHUB_TOKEN"; then
+            echo "::warning::mcp-publisher login failed; MCP registry not updated."
+            exit 0
+          fi
+
+          for attempt in $(seq 1 3); do
+            if ../mcp-publisher publish; then
+              echo "Published pdf-metadata-editor-mcp@$NPM_VERSION to the MCP registry"
+              exit 0
+            fi
+            echo "publish attempt $attempt failed"
+            if [ "$attempt" -lt 3 ]; then
+              echo "retrying in 15s"
+              sleep 15
+            fi
+          done
+          echo "::warning::MCP registry publish failed after 3 attempts; see the errors above."
+          exit 0
 
   smoke:
     needs: [package, publish]
